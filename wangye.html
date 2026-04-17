@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>实验室新生档案系统</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* =========================
+   🎨 视觉系统：Neo Glass Sci-Fi
+========================= */
+
+:root{
+  --bg:#070A12;
+  --panel:rgba(255,255,255,0.06);
+  --panel-2:rgba(255,255,255,0.09);
+  --text:#EAF2FF;
+  --muted:#9FB0D0;
+
+  --aqua:#4DE7FF;
+  --blue:#4C7DFF;
+  --purple:#A855F7;
+
+  --glow: 0 0 30px rgba(77,231,255,0.25);
+  --radius:18px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"Inter","Microsoft YaHei",sans-serif;
+  background: radial-gradient(circle at 20% 20%, #13204a, transparent 40%),
+              radial-gradient(circle at 80% 0%, #2b1b5a, transparent 45%),
+              var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* 背景噪点层 */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity:0.08;
+  pointer-events:none;
+}
+
+/* =========================
+   顶部导航（系统条）
+========================= */
+
+.topbar{
+  position:sticky;
+  top:0;
+  backdrop-filter: blur(14px);
+  background: rgba(10,14,25,0.6);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  z-index:1000;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 6%;
+}
+
+.logo{
+  font-family:"Orbitron";
+  letter-spacing:2px;
+  color:var(--aqua);
+  text-shadow:var(--glow);
+}
+
+.nav a{
+  margin:0 12px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:14px;
+  transition:.3s;
+}
+
+.nav a:hover{
+  color:var(--aqua);
+}
+
+/* =========================
+   HERO（核心视觉冲击）
+========================= */
+
+.hero{
+  padding:90px 6% 40px;
+  display:grid;
+  grid-template-columns:1.3fr 0.7fr;
+  gap:40px;
+  align-items:center;
+}
+
+.title{
+  font-family:"Orbitron";
+  font-size:44px;
+  line-height:1.2;
+}
+
+.glow{
+  color:var(--aqua);
+  text-shadow:0 0 20px rgba(77,231,255,0.5);
+}
+
+.subtitle{
+  color:var(--muted);
+  margin-top:16px;
+  font-size:15px;
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius);
+  padding:22px;
+  backdrop-filter: blur(16px);
+  box-shadow:var(--glow);
+}
+
+/* =========================
+   模块卡片
+========================= */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  padding:40px 6%;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:20px;
+  border-radius:var(--radius);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(77,231,255,0.4);
+  box-shadow:var(--glow);
+}
+
+.card h3{
+  color:var(--aqua);
+  margin-top:0;
+}
+
+/* =========================
+   入门步骤（时间轴感）
+========================= */
+
+.timeline{
+  padding:40px 6%;
+}
+
+.step{
+  background:var(--panel);
+  margin:14px 0;
+  padding:18px;
+  border-radius:var(--radius);
+  border-left:3px solid var(--blue);
+  transition:.3s;
+}
+
+.step:hover{
+  border-left-color:var(--aqua);
+  transform:translateX(6px);
+}
+
+/* =========================
+   FAQ（折叠）
+========================= */
+
+.faq{
+  padding:40px 6%;
+}
+
+.q{
+  background:var(--panel);
+  margin-bottom:10px;
+  padding:16px;
+  border-radius:var(--radius);
+  cursor:pointer;
+}
+
+.a{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  color:var(--muted);
+}
+
+.q.active + .a{
+  max-height:200px;
+  padding-top:10px;
+}
+
+/* =========================
+   动画
+========================= */
+
+@keyframes float{
+  0%{transform:translateY(0px)}
+  50%{transform:translateY(-6px)}
+  100%{transform:translateY(0px)}
+}
+
+.hero .panel{
+  animation:float 4s ease-in-out infinite;
+}
+
+/* =========================
+   响应式
+========================= */
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="nav">
+    <div class="logo">LAB // ENTRY SYSTEM</div>
+    <div>
+      <a href="#hero">HOME</a>
+      <a href="#tools">TOOLS</a>
+      <a href="#steps">STEPS</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div>
+    <div class="title">
+      实验室新生<br>
+      <span class="glow">入门档案系统</span>
+    </div>
+    <div class="subtitle">
+      一个用于引导新成员快速进入科研状态的结构化知识界面
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3 style="color:#4DE7FF">SYSTEM STATUS</h3>
+    <p style="color:#9FB0D0">
+      • 入门流程：ACTIVE<br>
+      • 资源索引：READY<br>
+      • 新成员状态：UNINITIALIZED
+    </p>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="grid" id="tools">
+  <div class="card">
+    <h3>资源入口</h3>
+    <p>论文 / 代码 / 工具集中管理</p>
+  </div>
+  <div class="card">
+    <h3>组会系统</h3>
+    <p>汇报 / PPT / 周报结构</p>
+  </div>
+  <div class="card">
+    <h3>实验规范</h3>
+    <p>实验室规则与安全协议</p>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="timeline" id="steps">
+  <h2>入门流程</h2>
+
+  <div class="step">01｜了解实验室方向</div>
+  <div class="step">02｜配置开发环境</div>
+  <div class="step">03｜阅读基础资料</div>
+  <div class="step">04｜参与组会</div>
+  <div class="step">05｜开始小项目</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <h2>FAQ</h2>
+
+  <div class="q" onclick="this.classList.toggle('active')">第一周做什么？</div>
+  <div class="a">先熟悉环境 + 工具 + 实验室节奏。</div>
+
+  <div class="q" onclick="this.classList.toggle('active')">不会科研怎么办？</div>
+  <div class="a">从复现和小任务开始，不需要一开始就做创新。</div>
+</section>
+
+<script>
+document.querySelectorAll(".q").forEach(q=>{
+  q.addEventListener("click",()=>{
+    q.classList.toggle("active");
+  });
+});
+</script>
+
+</body>
+</html>
